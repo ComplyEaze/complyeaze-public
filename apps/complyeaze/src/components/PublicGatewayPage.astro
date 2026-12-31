@@ -4,6 +4,9 @@ import type { PublicGatewayRoute } from "@complyeaze-public/content";
 
 interface Props { route: PublicGatewayRoute; }
 const { route } = Astro.props;
+if (route.product !== "Pack" && route.product !== "Tools") {
+  throw new Error(`Missing gateway data-handling details for ${route.product}`);
+}
 const productClass = route.product.toLowerCase();
 ---
 
@@ -18,9 +21,19 @@ const productClass = route.product.toLowerCase();
       </nav>
     </div>
     <dl class="p4-hero__index" aria-label={`${route.product} boundary summary`}>
-      <div><dt>Product owner</dt><dd>{route.product}</dd></div>
-      <div><dt>ComplyEaze role</dt><dd>Public gateway</dd></div>
-      <div><dt>Before relying</dt><dd>Check product evidence</dd></div>
+      {route.product === "Pack" ? (
+        <>
+          <div><dt>Start in</dt><dd>Your signed-in GST Portal tab</dd></div>
+          <div><dt>Check first</dt><dd>Taxpayer and return period</dd></div>
+          <div><dt>Find the files in</dt><dd>Your browser’s download location</dd></div>
+        </>
+      ) : (
+        <>
+          <div><dt>Input</dt><dd>Pasted rows or text</dd></div>
+          <div><dt>Processing</dt><dd>In your browser tab</dd></div>
+          <div><dt>Output</dt><dd>A draft for human review</dd></div>
+        </>
+      )}
     </dl>
   </header>
 
@@ -31,7 +44,7 @@ const productClass = route.product.toLowerCase();
   </section>
 
   <section class="p4-evidence" aria-labelledby="gateway-evidence-title">
-    <header class="p4-section-heading"><h2 id="gateway-evidence-title">Check the current evidence before relying</h2></header>
+    <header class="p4-section-heading"><h2 id="gateway-evidence-title">Source, privacy and release checks</h2></header>
     <ul>
       {route.evidenceLinks.map((link) => (
         <li><a href={link.href}>{link.label}<span aria-hidden="true"> ↗</span></a><p>{link.description}</p></li>

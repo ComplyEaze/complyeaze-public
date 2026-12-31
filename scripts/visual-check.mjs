@@ -118,6 +118,25 @@ try {
       });
       await page.exposeFunction("createVisualHitTestEvidence", createVisualHitTestEvidence);
       await page.goto(`${baseUrls.get(pageDef.serverKey)}${pageDef.urlPath}`, { waitUntil: "networkidle" });
+      if (await page.locator(".ce-home .console").count()) {
+        for (const key of ["save", "books", "review"]) {
+          await page.locator('.switch label:has(input[value="' + key + '"])').click();
+          const active = page.locator(".console .example:visible");
+          if (!await page.locator('.switch input[value="' + key + '"]').isChecked() || await active.count() !== 1 || await active.getAttribute("id") !== "example-" + key) {
+            throw new Error("Wrong sample receipt for " + key);
+          }
+        }
+        const selected = page.locator(".switch input:checked");
+        await selected.focus();
+        for (const [key, expected] of [["ArrowRight", "save"], ["ArrowLeft", "review"]]) {
+          await page.keyboard.press(key);
+          if (await selected.inputValue() !== expected || !await page.locator("#example-" + expected).isVisible()) {
+            throw new Error("Keyboard did not select " + expected);
+          }
+        }
+        await selected.blur();
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
       await Promise.all(transferredAssetTasks);
       const metrics = await collectMetrics(
         page,

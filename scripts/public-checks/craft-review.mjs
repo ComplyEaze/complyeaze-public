@@ -74,7 +74,7 @@ export async function assertCraftReviewSources(root) {
     path.join(root, "apps/pack/src/components/PackCraftReviewPage.astro"),
     "utf8",
   );
-  for (const marker of ["<dt>Verification</dt>", "https://github.com/lamemustafa/pack/issues"]) {
+  for (const marker of ["<dt>Verification</dt>", "https://github.com/ComplyEaze/pack/issues"]) {
     if (!packComponent.includes(marker)) throw new Error(`pack: craft page is missing ${marker}`);
   }
 

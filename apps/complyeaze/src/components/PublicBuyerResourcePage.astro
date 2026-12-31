@@ -22,7 +22,7 @@ const isContact = route.urlPath === "/contact/";
         <a class="p4-action" href={route.secondaryAction.href}>{route.secondaryAction.label}</a>
       </nav>
     </div>
-    <p class="p4-hero__note"><strong>{isContact ? "Share safely" : "Public by design"}</strong>{isContact ? " Use public issues only for synthetic, non-sensitive website evidence. Security reports stay private." : " Product proof is inspectable here. Authenticated work and sensitive operational context are not."}</p>
+    <p class="p4-hero__note"><strong>{isContact ? "Share safely" : "Public by design"}</strong>{isContact ? " Use invented examples in a public issue. Keep client details and security reports out of it." : " Read the code before you decide what to run. You never need to share a client file to explore the site."}</p>
   </header>
 
   <section class:list={["p4-boundary-ledger", patternClassName("ProductRouteMap", { variant: "family", state: "default" })]} aria-label={isContact ? "Contact channels" : "Public product boundaries"}>
@@ -32,20 +32,20 @@ const isContact = route.urlPath === "/contact/";
   </section>
 
   <section class="p4-product-destinations" aria-labelledby="product-destinations-title">
-    <header class="p4-section-heading"><h2 id="product-destinations-title">Continue with the product that owns the work</h2></header>
+    <header class="p4-section-heading"><h2 id="product-destinations-title">Choose a product</h2></header>
     <div>
       {products.map((product) => (
         <article class={`p4-product--${product.name.toLowerCase().split(" ").at(-1)}`}>
           <h3>{product.name}</h3>
           <p>{product.job}</p>
           <dl>
-            <div><dt>Custody</dt><dd>{product.boundary}</dd></div>
+            <div><dt>Data handling</dt><dd>{product.boundary}</dd></div>
             <div><dt>Proof</dt><dd>{product.proof}</dd></div>
-            <div><dt>Posture</dt><dd>{product.status}</dd></div>
+            <div><dt>Availability</dt><dd>{product.status}</dd></div>
           </dl>
           <div class="p4-destination-actions">
             <a href={product.evidence.href}>{product.evidence.label}</a>
-            <a href={product.href}>Continue to {product.name}<span aria-hidden="true"> →</span></a>
+            {product.href && <a href={product.href}>Explore {product.name}<span aria-hidden="true"> →</span></a>}
           </div>
         </article>
       ))}

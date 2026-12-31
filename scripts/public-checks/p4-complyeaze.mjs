@@ -115,12 +115,25 @@ export function assertP4ComplyEazeBuild(root) {
       if (!hero.includes(homeRoute?.primaryAction?.href ?? "missing primary action")) {
         findings.push("/: first viewport must carry the primary action");
       }
+      if ((hero.match(/type="radio"/g) ?? []).length !== 3 || !/<input[^>]*value="review"[^>]*checked/.test(hero)) {
+        findings.push("/: sample tasks need three radio buttons with the review selected");
+      }
       if (!hero.includes("Sample data")) findings.push("/: the hero receipt must be labelled as sample data");
       const rendersText = (text) => html.includes(text) || html.includes(escapeHtmlText(text));
       for (const product of productsRoute?.products ?? []) {
         if (!rendersText(product.proof)) findings.push(`/: missing ${product.name} proof in the product files`);
         if (!rendersText(product.job)) findings.push(`/: missing ${product.name} job in the product files`);
         if (!rendersText(product.status)) findings.push(`/: missing ${product.name} status in the product files`);
+      }
+    }
+    if (route.urlPath === "/contact/" && (!html.includes("contact@complyeaze.com") || !html.includes("security@complyeaze.com"))) {
+      findings.push("/contact/: missing product or security email");
+    }
+    if (route.urlPath === "/" || route.urlPath === "/products/") {
+      for (const [, id] of html.matchAll(/(?:href="#|aria-controls="|aria-describedby="|aria-labelledby=")([^"]+)"/g)) {
+        for (const target of id.split(/\s+/)) {
+          if (!html.includes(`id="${target}"`)) findings.push(`${route.urlPath}: missing target ${target}`);
+        }
       }
     }
     if (["/about/", "/contact/"].includes(route.urlPath)) {

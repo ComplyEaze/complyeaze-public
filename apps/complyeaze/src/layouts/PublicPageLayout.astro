@@ -73,7 +73,7 @@ function isCurrentPrimaryNavItem(href: string, urlPath: string): boolean {
     <style is:global>
       * { box-sizing: border-box; }
       body { margin: 0; line-height: 1.55; }
-      .skip-link { position: fixed; inset: 0 auto auto 1rem; z-index: 10; padding: 0.75rem 1rem; background: var(--ce-ink, #4b2e9e); color: var(--ce-paper-sheet, #fbfcfe); transform: translateY(-140%); }
+      .skip-link { position: fixed; inset: 0 auto auto 1rem; z-index: 10; padding: 0.75rem 1rem; background: var(--ce-ink, #075c4a); color: var(--ce-paper-sheet, #ffffff); transform: translateY(-140%); }
       .skip-link:focus { transform: translateY(1rem); }
       :where(a):focus-visible { outline: 2px solid var(--sk-color-focus); outline-offset: 3px; }
       :where(.site-header, .site-footer) > div { width: min(100% - 2rem, 78rem); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -124,37 +124,5 @@ function isCurrentPrimaryNavItem(href: string, urlPath: string): boolean {
         </nav>
       </div>
     </footer>
-    <svg class="ce-filters" width="0" height="0" aria-hidden="true" focusable="false">
-      <filter id="ce-ink" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="7" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="pressed" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="21" result="grain" />
-        <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1" result="gaps" />
-        <feComposite in="pressed" in2="gaps" operator="out" result="worn" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="3" result="pressure" />
-        <feColorMatrix in="pressure" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.4" result="weight" />
-        <feComposite in="worn" in2="weight" operator="in" />
-      </filter>
-      <filter id="ce-ink-2" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="11" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="pressed" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="5" result="grain" />
-        <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1" result="gaps" />
-        <feComposite in="pressed" in2="gaps" operator="out" result="worn" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="9" result="pressure" />
-        <feColorMatrix in="pressure" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.4" result="weight" />
-        <feComposite in="worn" in2="weight" operator="in" />
-      </filter>
-      <filter id="ce-ink-3" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="19" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="pressed" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="13" result="grain" />
-        <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1" result="gaps" />
-        <feComposite in="pressed" in2="gaps" operator="out" result="worn" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="27" result="pressure" />
-        <feColorMatrix in="pressure" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.4" result="weight" />
-        <feComposite in="worn" in2="weight" operator="in" />
-      </filter>
-    </svg>
   </body>
 </html>

@@ -1,4 +1,4 @@
-/* ComplyEaze public world: bond paper, carbon type, one violet stamp-pad ink. */
+/* ComplyEaze public palette and layout. */
 
 @font-face {
   font-family: "Anek Latin";
@@ -25,21 +25,21 @@
 :root:root {
   color-scheme: light;
 
-  --ce-paper: #f3f5fa;
-  --ce-paper-sheet: #fbfcfe;
-  --ce-carbon: #16161d;
-  --ce-carbon-soft: #3d3b4d;
-  --ce-ink: #4b2e9e;
-  --ce-ink-deep: #37207a;
-  --ce-ink-wash: #e6e0f6;
-  --ce-ink-rule: #b9addf;
-  --ce-ink-hair: #d8d2ec;
+  --ce-paper: #faf9f2;
+  --ce-paper-sheet: #ffffff;
+  --ce-carbon: #102f2d;
+  --ce-carbon-soft: #37514b;
+  --ce-ink: #075c4a;
+  --ce-ink-deep: #073b32;
+  --ce-ink-wash: #c7efe0;
+  --ce-ink-rule: #9cb3aa;
+  --ce-ink-hair: #cedbd4;
 
   --ce-font-display: "Anek Latin", "Arial Narrow", system-ui, sans-serif;
   --ce-font-body: "Anek Latin", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ce-font-field: "Courier Prime", "Courier New", ui-monospace, monospace;
 
-  --ce-page: min(100% - 2rem, 78rem);
+  --ce-page: min(100% - clamp(2rem, 9vw, 10rem), 76rem);
   --ce-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Sanchika tokens re-pointed at the ComplyEaze world for inner pages. */
@@ -71,19 +71,6 @@ body {
   accent-color: var(--ce-ink);
 }
 
-/* Bond paper grain: one fixed layer so scrolling never repaints it. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .18 0 0 0 0 .62 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-body > * { position: relative; z-index: 1; }
-
 ::selection { background: var(--ce-ink); color: var(--ce-paper-sheet); }
 
 a { color: var(--ce-ink); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
@@ -101,10 +88,12 @@ a:focus-visible, button:focus-visible {
   border-block-end: 1px solid var(--ce-ink-rule);
   background: var(--ce-ink-wash);
   color: var(--ce-ink-deep);
-  font: 400 0.9375rem/1.45 var(--ce-font-field);
+  font: 440 0.96rem/1.35 var(--ce-font-body);
   text-align: center;
 }
 .service-notice strong { font-weight: 700; }
+
+body #main-content { width: var(--ce-page); }
 
 /* Letterhead */
 .site-header {
@@ -125,10 +114,18 @@ a:focus-visible, button:focus-visible {
   display: inline-flex;
   align-items: center;
   color: var(--ce-carbon);
-  font: 780 1.35rem/1 var(--ce-font-display);
+  font: 740 1.5rem/1 var(--ce-font-display);
   font-stretch: 82%;
   letter-spacing: -0.01em;
   text-decoration: none;
+}
+.brand::before {
+  content: "";
+  width: 1.16em;
+  height: 1.16em;
+  margin-inline-end: 0.35em;
+  border-radius: 50% 12% 50% 12%;
+  background: repeating-linear-gradient(115deg,var(--ce-ink) 0 5px,transparent 5px 7px);
 }
 .site-nav { display: flex; align-items: center; gap: 0.25rem 1.6rem; }
 .site-nav a {
@@ -169,27 +166,6 @@ a:focus-visible, button:focus-visible {
 .ce-button--plain { background: transparent; color: var(--ce-ink); }
 .ce-button--plain:hover { background: var(--ce-ink-wash); color: var(--ce-ink-deep); }
 
-/* Rubber stamp: bordered ink, rotated, worn by the #ce-ink filter, multiplied over type. */
-.ce-stamp {
-  display: inline-grid;
-  justify-items: center;
-  gap: 0.15rem;
-  padding: 0.45rem 0.8rem 0.4rem;
-  border: 3px solid var(--ce-ink);
-  outline: 1.5px solid var(--ce-ink);
-  outline-offset: 3px;
-  color: var(--ce-ink);
-  font: 700 1rem/1 var(--ce-font-field);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  mix-blend-mode: multiply;
-  filter: var(--ce-stamp-ink, url(#ce-ink));
-  pointer-events: none;
-  user-select: none;
-  rotate: var(--ce-stamp-turn, -6deg);
-}
-.ce-stamp small { font-size: 0.68em; letter-spacing: 0.12em; }
-
 /* Imprint of the page footer */
 .site-footer {
   margin-block-start: clamp(4rem, 9vw, 7rem);
@@ -225,14 +201,26 @@ a:focus-visible, button:focus-visible {
 .site-footer nav a:hover { color: var(--ce-ink); }
 
 @media (max-width: 48rem) {
+  .service-notice { padding-block: .48rem; font-size: .875rem; }
   .site-header > div { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
-  .site-nav { width: 100%; justify-content: space-between; gap: 0.25rem 1rem; }
-  .site-nav .site-nav__install { padding-inline: 0.75rem; }
+  .site-nav { flex-wrap: wrap; width: 100%; justify-content: space-between; gap: .25rem .5rem; font-size: 1rem; }
+  .site-nav .site-nav__install { padding-inline: .5rem; }
   .site-footer > div { grid-template-columns: 1fr; }
   .site-footer nav { justify-content: start; }
 }
 
 @media (forced-colors: active) {
-  .ce-stamp { filter: none; mix-blend-mode: normal; border-color: CanvasText; color: CanvasText; }
+
   .ce-button { border: 2px solid ButtonText; }
 }
+
+.site-header { border-color:var(--ce-ink-hair); background:var(--ce-paper); }
+.site-header > div { min-height:5rem; }
+.brand { font-size:1.7rem; font-stretch:100%; letter-spacing:-.035em; }
+.site-nav .site-nav__install { border-radius:2rem; padding-inline:1.1rem; }
+.service-notice { color:#e7f6ee; background:#102f2d; border:0; }
+.site-footer { background:#102f2d; }
+.site-footer :is(p,.footer-brand,nav a) { color:#f6fbf7; }
+.site-footer nav a:hover { color:#ffc64f; }
+.site-footer a:focus-visible { outline-color:#ffc64f; }
+@media(max-width:30rem) { .site-nav .site-nav__install { padding-inline:.6rem; } .site-nav a { font-size:.975rem; } }

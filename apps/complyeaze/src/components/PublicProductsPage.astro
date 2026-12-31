@@ -4,6 +4,13 @@ import type { PublicProductsRoute } from "@complyeaze-public/content";
 
 interface Props { route: PublicProductsRoute; }
 const { route } = Astro.props;
+const tasks: Record<string, string> = {
+  Pack: "Download GST returns",
+  Tools: "Review purchase rows",
+  Axal: "Track client work",
+  "ComplyEaze Bridge": "Ask about TallyPrime",
+};
+const anchor = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 ---
 
 <article class="p4-page p4-products" data-p4-register="true">
@@ -12,24 +19,31 @@ const { route } = Astro.props;
       <h1 id="page-title">{route.heading}</h1>
       <p class="p4-lead">{route.summary}</p>
     </div>
-    <p class="p4-hero__note"><strong>Decision rule</strong> Choose the job first. Treat custody, proof, and current posture as part of the product—not fine print.</p>
+    <nav class="ce-task-list" aria-label="Find a product by task">
+      {route.products.map(({ name }) => (
+        <a href={`#${anchor(name)}`}>
+          <span>{tasks[name] ?? name}</span>
+          <strong>{name.replace(/^ComplyEaze /, "")}<span aria-hidden="true"> ↓</span></strong>
+        </a>
+      ))}
+    </nav>
   </header>
 
   <section class:list={["p4-comparison", patternClassName("ProductRouteMap", { variant: "family", state: "default" })]} aria-labelledby="comparison-title">
     <header class="p4-section-heading">
-      <h2 id="comparison-title">One row per product owner</h2>
+      <h2 id="comparison-title">Compare the products</h2>
     </header>
     {route.products.map((product) => (
-      <article class={`p4-comparison-row p4-product--${product.name.toLowerCase().split(" ").at(-1)}`}>
-        <div class="p4-comparison-row__identity"><h3>{product.name}</h3><p>{product.role}</p></div>
+      <article id={anchor(product.name)} tabindex="-1" aria-labelledby={`title-${anchor(product.name)}`} class={`p4-comparison-row p4-product--${product.name.toLowerCase().split(" ").at(-1)}`}>
+        <div class="p4-comparison-row__identity"><h3 id={`title-${anchor(product.name)}`}>{product.name}</h3><p>{product.role}</p></div>
         <dl class="p4-comparison-row__facts">
-          <div><dt>Job</dt><dd>{product.job}</dd></div>
-          <div><dt>Custody</dt><dd>{product.boundary}</dd></div>
-          <div><dt>Proof</dt><dd>{product.proof}</dd></div>
+          <div><dt>Use it for</dt><dd>{product.job}</dd></div>
+          <div><dt>Data</dt><dd>{product.boundary}</dd></div>
+          <div><dt>Check</dt><dd>{product.proof}</dd></div>
           <div><dt>Status</dt><dd>{product.status}</dd></div>
         </dl>
         <nav class="p4-comparison-row__actions" aria-label={`${product.name} actions`}>
-          {product.href && <a class="p4-action p4-action--primary" href={product.href}>Continue to {product.name}</a>}
+          {product.href && <a class="p4-action p4-action--primary" href={product.href}>Explore {product.name}</a>}
           <a class="p4-action" href={product.evidence.href}>{product.evidence.label}</a>
         </nav>
       </article>

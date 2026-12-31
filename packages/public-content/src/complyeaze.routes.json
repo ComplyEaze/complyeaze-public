@@ -6,12 +6,12 @@
     {
       "slug": "index",
       "urlPath": "/",
-      "title": "ComplyEaze | Compliance tools that show their work",
-      "description": "Open-source GST tools for Indian CA firms. Pack saves filed returns to your computer, and Tools drafts review work inside your browser.",
-      "eyebrow": "For Indian CA and CS firms",
-      "heading": "Compliance tools that show their work.",
+      "title": "GST returns and Tally tools for CA firms | ComplyEaze",
+      "description": "Tools for accounting firms in India. Save filed GST returns with Pack, review purchase differences with Tools and ask Claude about TallyPrime with Bridge.",
+      "eyebrow": "For accounting firms in India",
+      "heading": "Get the figures straight.",
       "kind": "home",
-      "summary": "Open-source tools for Indian CA firms. Pack does not capture your GST password, and Tools work on pasted rows inside your browser.",
+      "summary": "Download filed GST returns, check a GSTR-2B mismatch or ask Claude about your TallyPrime books.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "Pack", "Tools", "Axal"],
@@ -20,19 +20,24 @@
         "href": "https://chromewebstore.google.com/detail/nfnbhekccajjfgkppolomflaeledoccb"
       },
       "secondaryAction": {
-        "label": "See Tools",
-        "href": "/products/tools/"
+        "label": "Compare products",
+        "href": "/products/"
       },
       "sections": [
         {
           "title": "Your GST password",
-          "meta": "is not captured.",
+          "meta": "is not captured by Pack.",
           "body": "Pack works inside the GST portal tab you signed in to yourself. Its public source lists no capture of credentials, OTPs, CAPTCHAs, cookies or session tokens."
         },
         {
-          "title": "Your client files",
-          "meta": "are handled on your computer.",
-          "body": "Pack saves filed returns to your own Downloads folder and uploads no GST documents. Tools work on pasted rows inside the browser tab and need no file upload."
+          "title": "Pack and Tools",
+          "meta": "work on your computer.",
+          "body": "Pack requests downloads in your browser and uploads no GST documents. Check Chrome Downloads to confirm what was saved. Tools work on pasted rows inside the browser tab and need no file upload."
+        },
+        {
+          "title": "Your AI provider",
+          "meta": "sees what Claude reads through Bridge.",
+          "body": "Bridge connects to a local TallyPrime port. By default it masks nothing. You can choose one setting at a time to shorten party names or remove narrations. Amounts and identifiers such as GSTIN and PAN stay visible and can identify a party even with a shortened name."
         },
         {
           "title": "Our code",
@@ -49,50 +54,50 @@
     {
       "slug": "products",
       "urlPath": "/products/",
-      "title": "Products | ComplyEaze",
-      "description": "Compare ComplyEaze products by job, custody boundary, public evidence and current status: Pack, Tools, Axal and ComplyEaze Bridge.",
+      "title": "Choose a tool | ComplyEaze",
+      "description": "Compare Pack, Tools, Axal and ComplyEaze Bridge for GST downloads, review work, practice management and TallyPrime.",
       "eyebrow": "Product family",
-      "heading": "Compare the job, custody, proof, and next action.",
+      "heading": "Start with the job in front of you.",
       "kind": "products",
-      "summary": "The product family shares public evidence standards, not one workflow. Use this register to identify the owner of the work and verify its current boundary before continuing.",
+      "summary": "Compare what each tool can do, what you need to run it and where your client’s records go.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "products", "custody", "evidence"],
       "sections": [
         {
-          "title": "ComplyEaze is the public trust layer",
-          "body": "This site explains the family, its public evidence, and the boundary between inspectable product information and authenticated operations."
+          "title": "Before a download",
+          "body": "Check the taxpayer and return period in the GST Portal. Once you request the files, check Chrome Downloads to confirm what was saved."
         },
         {
-          "title": "Different jobs need different custody",
-          "body": "Axal keeps permission-aware firm context, Pack keeps its narrow evidence job local to the browser, and Tools creates browser-local drafts without account state."
+          "title": "Before a review",
+          "body": "Compare the draft with your source records. A flagged difference still needs a person to check it."
         },
         {
-          "title": "Evidence comes before reliance",
-          "body": "Review the linked public source and current status before relying on security, release, browser-local, integration, or compliance-related product statements."
+          "title": "Before a post",
+          "body": "Check the company, ledgers and amount in Bridge. If posting is enabled, review the whole voucher or batch before approving it. Bridge cannot undo a post."
         }
       ],
       "products": [
         {
           "name": "Pack",
           "role": "Chrome extension for filed GST returns",
-          "job": "Saves filed GSTR-3B and GSTR-1 PDFs, the GSTR-1 e-invoice Excel where the portal provides it, and the GSTR-2B summary PDF from the GST portal to your computer.",
+          "job": "Save filed GSTR-3B and GSTR-1 PDFs, plus GSTR-1 e-invoice details in Excel where available. The beta includes the GSTR-2B summary PDF. Live browser checks for that PDF are incomplete.",
           "proof": "Open source under Apache 2.0, with release notes, privacy policy and security policy on GitHub.",
           "boundary": "Runs in your browser. No ComplyEaze account, no GST document upload and no extension analytics or telemetry.",
           "status": "Public beta",
           "href": "/products/pack/",
           "evidence": {
             "label": "Read the Pack source",
-            "href": "https://github.com/lamemustafa/pack"
+            "href": "https://github.com/ComplyEaze/pack"
           }
         },
         {
           "name": "Tools",
           "role": "Browser tools for review work",
-          "job": "Turn pasted rows into first drafts: GSTR-2B reconciliation triage, vendor follow-ups, AIS and 26AS mismatches, MSME payables and notice evidence memos.",
+          "job": "Paste rows to review GSTR-2B differences or draft supplier follow-ups. You can also check AIS and 26AS entries, review MSME payables and prepare notes for a notice.",
           "proof": "Open source, with the full tool list and release notes on GitHub.",
           "boundary": "Works inside the browser tab. No account or file upload is required, and pasted rows are not intentionally sent to ComplyEaze.",
-          "status": "Hosted site offline; source on GitHub",
+          "status": "Source on GitHub. Hosted availability unconfirmed.",
           "href": "/products/tools/",
           "evidence": {
             "label": "Read the Tools source",
@@ -103,7 +108,7 @@
           "name": "Axal",
           "role": "Practice workspace for CA firms",
           "job": "Tracks each client’s GST, income tax and MCA obligations, portal notices, documents and review queue in one shared workspace.",
-          "proof": "Public product pages describe the workspace; the app and its data stay private to your firm.",
+          "proof": "The product pages describe the workspace. Client records stay inside the signed-in app.",
           "boundary": "Signed-in workspace with roles and permissions for your team.",
           "status": "Temporarily unavailable",
           "evidence": {
@@ -114,14 +119,14 @@
         {
           "name": "ComplyEaze Bridge",
           "role": "TallyPrime connector for Claude Desktop",
-          "job": "Connects Claude Desktop to the TallyPrime running on your own computer. You can ask about outstanding receivables and payables with ageing, the trial balance, ledger movement and vouchers. It prepares Journal, Payment, Receipt and Contra vouchers as a file. If you turn posting on in the extension, it posts them one at a time, after you approve each one.",
+          "job": "Connects Claude Desktop to the TallyPrime running on your own computer. You can ask about outstanding receivables and payables with ageing, the trial balance, ledger movement and vouchers. It prepares voucher files, including Journal, Payment, Receipt and Contra entries. If you enable posting, review each proposed entry or batch in a separate Bridge window before approving it.",
           "proof": "Open source under Apache-2.0. Tool calls leave receipts in a log on your computer.",
-          "boundary": "Local connection only: it talks to the Tally gateway on a loopback address and cannot be pointed at a remote Tally host. It cannot tell whether that local port is forwarded to another machine. Your AI provider sees what the assistant reads, just as it sees the rest of the conversation. You can shorten party names or drop narration, not both; neither hides amounts, GSTIN or PAN, so a shortened name can still be identified. Posting has known limits, listed in the README; one is that ComplyEaze Bridge cannot undo a posted voucher. If you installed an earlier version, check the posting setting: an earlier default may still be saved as on.",
-          "status": "Still being developed and not yet code-signed; posting is off by default in the extension",
+          "boundary": "Bridge connects to a local Tally port. A forwarded port can lead to another machine. Your AI provider sees what Claude reads. Redaction is off by default. Choose one option at a time to shorten party names or remove narrations. Neither hides amounts, GSTINs or PANs. These can identify a party even with a shortened name. The linked README lists further limits. Check your posting setting after updates. It can stay on, and Bridge cannot undo a post.",
+          "status": "Unsigned release. Posting is off on new installs.",
           "href": "https://bridge.complyeaze.com/",
           "evidence": {
-            "label": "Read how ComplyEaze Bridge handles your books, and its source",
-            "href": "https://github.com/ComplyEaze/bridge/tree/mcp-v0.5.1#how-it-handles-your-books"
+            "label": "Check what Bridge 0.9.0 shares with Claude",
+            "href": "https://github.com/ComplyEaze/bridge/tree/mcp-v0.9.0#trust-at-a-glance"
           }
         }
       ]
@@ -129,13 +134,13 @@
     {
       "slug": "products/pack",
       "urlPath": "/products/pack/",
-      "title": "Pack | ComplyEaze",
-      "description": "Pack is an open-source Chrome extension that saves filed GSTR-3B and GSTR-1 returns and the GSTR-2B statement from the GST portal to your computer.",
+      "title": "Pack for Chrome | ComplyEaze",
+      "description": "Save filed GSTR-3B and GSTR-1 PDFs and available GSTR-1 e-invoice Excel files. See the beta limits for GSTR-2B.",
       "eyebrow": "Pack product gateway",
-      "heading": "Collect the portal evidence locally. Verify Pack before use.",
+      "heading": "Keep a copy of the return you filed.",
       "kind": "gateway",
       "product": "Pack",
-      "summary": "Pack is the product-owned browser-extension route for authorised users performing a narrow GST Portal evidence task. Its source and release surfaces—not this gateway—define current capability and posture.",
+      "summary": "Open Pack in your signed-in GST Portal tab. Choose a taxpayer, a period and the filed returns you need. Then check Chrome Downloads for the files and their location.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["Pack", "GST evidence", "local-first", "source"],
@@ -149,51 +154,51 @@
       },
       "sections": [
         {
-          "title": "Use Pack for a focused evidence task",
-          "body": "Pack's public source describes a local-first browser-extension workflow for authorised users collecting selected filed-return artifacts from their own GST Portal session. Exact supported artifacts and release state must be checked on Pack-owned surfaces."
+          "title": "Choose the return",
+          "body": "Monthly filers can save one period at a time. Choose a filed GSTR-3B or GSTR-1 summary PDF, or GSTR-1 e-invoice details in Excel when available. Live checks for the beta’s GSTR-2B summary PDF are incomplete."
         },
         {
-          "title": "Where Pack data stays",
-          "body": "Pack owns its browser runtime and local extension storage. This ComplyEaze gateway does not receive portal credentials, session material, taxpayer artifacts, downloaded files, or extension state."
+          "title": "Check the download",
+          "body": "Check Chrome Downloads for the file and its location before retrying. Pack uses your signed-in browser session and does not upload GST documents to ComplyEaze."
         },
         {
-          "title": "What to check before using Pack",
-          "body": "Use the product-owned links below to verify Pack's current source, release, privacy, and security posture."
+          "title": "Check what your version supports",
+          "body": "Use the release notes below to check which formats your installed version supports. Review the privacy and security policies before using client data."
         }
       ],
       "evidenceLinks": [
         {
           "label": "Review Pack source",
           "description": "Inspect the public extension source and its documented privacy invariants.",
-          "href": "https://github.com/lamemustafa/pack"
+          "href": "https://github.com/ComplyEaze/pack"
         },
         {
           "label": "Review Pack releases",
           "description": "Check the current public release artifacts and notes before relying on distribution or capability claims.",
-          "href": "https://github.com/lamemustafa/pack/releases"
+          "href": "https://github.com/ComplyEaze/pack/releases"
         },
         {
           "label": "Review Pack privacy",
           "description": "Read the privacy questions and answers kept in Pack's public source.",
-          "href": "https://github.com/lamemustafa/pack/blob/master/docs/PRIVACY_QA.md"
+          "href": "https://github.com/ComplyEaze/pack/blob/master/docs/PRIVACY_QA.md"
         },
         {
           "label": "Review Pack security",
           "description": "Read the public vulnerability-reporting and security-maintenance policy.",
-          "href": "https://github.com/lamemustafa/pack/blob/master/SECURITY.md"
+          "href": "https://github.com/ComplyEaze/pack/blob/master/SECURITY.md"
         }
       ]
     },
     {
       "slug": "products/tools",
       "urlPath": "/products/tools/",
-      "title": "Tools | ComplyEaze",
+      "title": "Review GST purchase rows | ComplyEaze Tools",
       "description": "Open-source browser tools that turn pasted rows into review drafts: GSTR-2B reconciliation, vendor follow-ups, AIS and 26AS mismatches, MSME payables and notice evidence memos.",
       "eyebrow": "Tools product gateway",
-      "heading": "Prepare the first-pass draft locally. Keep judgement human.",
+      "heading": "Spot a mismatch. Check the invoice.",
       "kind": "gateway",
       "product": "Tools",
-      "summary": "Tools is the browser-local route for focused working drafts from pasted rows or plain text. Each utility owns its runtime and evidence; every output remains material for human and professional review.",
+      "summary": "Compare purchase rows with GSTR-2B in a browser tab. See what matches, what differs and what needs a second look before contacting a supplier.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["Tools", "browser-local", "draft", "evidence"],
@@ -207,16 +212,16 @@
       },
       "sections": [
         {
-          "title": "Use Tools for a first-pass draft",
-          "body": "The hosted Tools site was not reachable on 2026-09-30, so use the public source for now. Tools provides focused browser-local utilities for reconciliation triage, payables review, follow-up drafts, evidence memos, and review copies. Each output remains a draft for human and professional review."
+          "title": "Start with a discrepancy",
+          "body": "If an invoice appears in your books but is missing from GSTR-2B, check the period and invoice number before asking the vendor to follow up."
         },
         {
-          "title": "Where your inputs and drafts stay",
-          "body": "The public Tools source says files are processed in the browser without an account or file upload. Product hosting and security controls may still process ordinary browser and security signals."
+          "title": "Keep drafts in the browser",
+          "body": "The public source describes browser-local processing without an account or file upload. If you use a hosted copy, its host may still receive ordinary browser and security signals."
         },
         {
-          "title": "What to check before using Tools",
-          "body": "Use the product-owned links below to verify the current Tools source, privacy, security, and release gates."
+          "title": "Review before sharing",
+          "body": "Check the draft against the original records. Use the evidence links below to review the source and release checks before relying on a result."
         }
       ],
       "evidenceLinks": [
@@ -233,24 +238,24 @@
         {
           "label": "Review Tools release gates",
           "description": "Inspect the checks required before a utility or public claim is released.",
-          "href": "https://github.com/lamemustafa/complyeaze-tools/blob/main/docs/release-gates.md"
+          "href": "https://github.com/lamemustafa/complyeaze-tools/blob/master/docs/release-gates.md"
         },
         {
           "label": "Review Tools security",
           "description": "Read the public vulnerability-reporting and security-maintenance policy.",
-          "href": "https://github.com/lamemustafa/complyeaze-tools/blob/main/SECURITY.md"
+          "href": "https://github.com/lamemustafa/complyeaze-tools/blob/master/SECURITY.md"
         }
       ]
     },
     {
       "slug": "about",
       "urlPath": "/about/",
-      "title": "About ComplyEaze",
+      "title": "About | ComplyEaze",
       "description": "How ComplyEaze separates public product proof from authenticated compliance operations.",
-      "eyebrow": "About the public boundary",
-      "heading": "Make product ownership visible before trust is requested.",
+      "eyebrow": "About ComplyEaze",
+      "heading": "Small tools for the people who check the books.",
       "kind": "resource",
-      "summary": "ComplyEaze is the public evidence register for a product family whose workflows, custody models, and operating boundaries remain deliberately separate.",
+      "summary": "We build tools for Indian accounting practices. Each works independently, so you can start with a single task and check the evidence before using client data.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "public", "proof"],
@@ -259,21 +264,21 @@
         "href": "https://complyeaze.com/products/"
       },
       "secondaryAction": {
-        "label": "Read the migration ledger",
+        "label": "Find a page that moved",
         "href": "https://complyeaze.com/migration/"
       },
       "sections": [
         {
-          "title": "Why this public boundary exists",
-          "body": "Inspectable website, trust, migration, release, and product-family pages belong outside the private application that handles authenticated work."
+          "title": "A client file stays out of the demo",
+          "body": "See worked examples with invented figures. You don’t need to sign in or share a return."
         },
         {
-          "title": "Different products, different jobs",
-          "body": "Axal supports practice operations, Pack supports browser-local evidence collection, Tools supports browser-local utility work, and Sanchika proves shared design contracts."
+          "title": "Use one tool or several",
+          "body": "Use Pack to request filed returns and Tools to review rows. Bridge answers questions through Claude Desktop. You choose when to move information between them."
         },
         {
-          "title": "Boundaries remain visible",
-          "body": "Public storytelling must not blur into tenant custody, portal sessions, filing certainty, credential handling, or private production operations."
+          "title": "Read the proof",
+          "body": "Check the public source and the release notes. Confirm what each tool sends and saves before using it with client records."
         }
       ],
       "proof": [
@@ -285,12 +290,12 @@
     {
       "slug": "contact",
       "urlPath": "/contact/",
-      "title": "Contact routing | ComplyEaze",
+      "title": "Get help | ComplyEaze",
       "description": "Choose the safe channel for public-site feedback, security reports, and private product inquiries.",
       "eyebrow": "Contact routing",
-      "heading": "Route the question without exposing the work.",
+      "heading": "What went wrong?",
       "kind": "resource",
-      "summary": "Use the public tracker for synthetic website evidence and the security policy for sensitive reporting guidance. Product work and sensitive context do not belong in public copy or issues.",
+      "summary": "Report a website issue with made-up sample data. If you found a security problem, read the security policy first.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "public", "channel"],
@@ -304,19 +309,19 @@
       },
       "sections": [
         {
-          "title": "Public page issue",
+          "title": "Broken link or page problem",
           "meta": "GitHub issue",
-          "body": "Use public issues for broken links, typos, accessibility problems, route migration gaps, or source-backed claim corrections that contain only synthetic data."
+          "body": "Open a public issue with the page address, your browser, what you expected and what happened. Recreate the problem with made-up numbers."
         },
         {
-          "title": "Sensitive report",
+          "title": "Private security report",
           "meta": "Security policy",
-          "body": "Read the security policy for suspected secrets, sensitive-data exposure, misleading collection behavior, or security issues. It directs reporters to private vulnerability reporting when available and otherwise to security@complyeaze.com."
+          "body": "Use GitHub private vulnerability reporting when available, or email security@complyeaze.com. Keep credentials, screenshots of client records and suspected security defects out of public issues."
         },
         {
-          "title": "Product or customer inquiry",
+          "title": "Help with a product",
           "meta": "Private product channel",
-          "body": "Do not put client, taxpayer, credential, document, phone, or portal details into this public repository. For product or customer inquiries, email contact@complyeaze.com, and leave those details out of a first email too."
+          "body": "For a private product question, email contact@complyeaze.com. Leave client names, tax IDs, passwords and files out of your message."
         }
       ],
       "proof": [
@@ -328,12 +333,12 @@
     {
       "slug": "trust",
       "urlPath": "/trust/",
-      "title": "Trust and safety | ComplyEaze",
+      "title": "Trust | ComplyEaze",
       "description": "Public safety rules and source evidence for ComplyEaze claims, screenshots, dependencies, and review practice.",
       "eyebrow": "Trust and safety",
-      "heading": "Public claims need evidence",
+      "heading": "Check a claim at its source.",
       "kind": "evidence",
-      "summary": "This repository is open by design, so trust comes from narrow claims, synthetic examples, explicit product boundaries, and public source evidence rather than implied authority.",
+      "summary": "Follow the links to the code, policies and release checks behind the public website. Each product handles data differently.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "trust", "evidence"],
@@ -382,12 +387,12 @@
     {
       "slug": "docs",
       "urlPath": "/docs/",
-      "title": "Public runbooks | ComplyEaze",
+      "title": "Documentation | ComplyEaze",
       "description": "Curated migration, release, visual-review, public-claim, and review runbooks for the ComplyEaze public site.",
       "eyebrow": "Public runbooks",
-      "heading": "Follow the evidence path before changing a route",
+      "heading": "Find the right document.",
       "kind": "evidence",
-      "summary": "These source documents explain how public pages move, what evidence a release needs, and which conditions must remain blocked until production cutover is proven.",
+      "summary": "Look up how this website is built, how a page moves and what we check before release.",
       "discoverability": "unlisted",
       "robots": "noindex, follow",
       "signalTerms": ["ComplyEaze", "runbooks", "migration"],
@@ -441,12 +446,12 @@
     {
       "slug": "migration",
       "urlPath": "/migration/",
-      "title": "Route migration ledger | ComplyEaze",
+      "title": "Page migration | ComplyEaze",
       "description": "Host-aware public route migration evidence for moving ComplyEaze-family pages without premature private-app cleanup.",
       "eyebrow": "Migration ledger",
-      "heading": "No cleanup before route evidence",
+      "heading": "Where did a page move?",
       "kind": "migration",
-      "summary": "Every public route family needs a destination, hosted evidence, redirect decision, cleanup rule, and rollback path before a source route is removed or redirected.",
+      "summary": "Check the destination and verification record before retiring a previous address.",
       "discoverability": "unlisted",
       "robots": "noindex, follow",
       "signalTerms": ["ComplyEaze", "migration", "ledger"],
@@ -482,12 +487,12 @@
     {
       "slug": "privacy",
       "urlPath": "/privacy/",
-      "title": "Privacy Boundary | ComplyEaze",
+      "title": "Privacy | ComplyEaze",
       "description": "What the ComplyEaze public website and repository do and do not handle: no tenant data, no portal credentials, and normal request metadata from serving the pages.",
       "eyebrow": "Privacy boundary",
-      "heading": "This repo does not process tenant data",
+      "heading": "What this website handles.",
       "kind": "policy",
-      "summary": "The public site can be inspected, forked, and reviewed without crossing into authenticated app data, portal sessions, compliance documents, or private infrastructure.",
+      "summary": "You can read this site without opening a client workspace. The tools linked from here have their own data practices.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "privacy", "public"],
@@ -522,12 +527,12 @@
     {
       "slug": "terms",
       "urlPath": "/terms/",
-      "title": "Public Site Terms | ComplyEaze",
+      "title": "Terms | ComplyEaze",
       "description": "Terms for the ComplyEaze open website repository and its static public pages.",
       "eyebrow": "Public-site terms",
-      "heading": "Open code is not an open trademark license",
+      "heading": "Using the code and the name.",
       "kind": "policy",
-      "summary": "The website source is reviewable and Apache-licensed; the ComplyEaze-family marks, product claims, and professional-use boundaries remain controlled.",
+      "summary": "The Apache licence covers the website source. Separate rules apply to names and brand marks.",
       "discoverability": "indexed",
       "robots": "index, follow",
       "signalTerms": ["ComplyEaze", "terms", "trademark"],
@@ -558,12 +563,12 @@
     {
       "slug": "status",
       "urlPath": "/status/",
-      "title": "Public Site Status | ComplyEaze",
+      "title": "Website status | ComplyEaze",
       "description": "Repository, rollback, and multi-app Astro build status for the ComplyEaze public site.",
       "eyebrow": "Repository status",
-      "heading": "Static-site readiness, not app uptime",
+      "heading": "Public website checks.",
       "kind": "policy",
-      "summary": "Status here means public repo readiness, migration posture, and release-gate evidence. Authenticated app health belongs to a separate operational channel.",
+      "summary": "These checks cover the website and its release process. They do not measure whether a separate app is online.",
       "discoverability": "unlisted",
       "robots": "noindex, follow",
       "signalTerms": ["ComplyEaze", "status", "readiness"],
@@ -602,12 +607,12 @@
     {
       "slug": "changelog",
       "urlPath": "/changelog/",
-      "title": "Public Changelog | ComplyEaze",
+      "title": "Changes | ComplyEaze",
       "description": "Source-backed changelog for ComplyEaze public-site migration slices.",
       "eyebrow": "Changelog",
-      "heading": "Migration history stays auditable",
+      "heading": "What changed on the site.",
       "kind": "policy",
-      "summary": "Each public slice records what moved, what stayed blocked, and which evidence must exist before parent routes are cleaned up.",
+      "summary": "See which pages moved, which checks passed and what still needs review.",
       "discoverability": "unlisted",
       "robots": "noindex, follow",
       "signalTerms": ["ComplyEaze", "changelog", "migration"],
@@ -702,12 +707,12 @@
     {
       "slug": "release-evidence",
       "urlPath": "/release-evidence/",
-      "title": "Release Evidence | ComplyEaze",
+      "title": "Release evidence | ComplyEaze",
       "description": "Release evidence categories for ComplyEaze public-site changes.",
       "eyebrow": "Release evidence",
-      "heading": "No release without reviewable proof",
+      "heading": "How a change reaches this site.",
       "kind": "policy",
-      "summary": "A public-site change needs source checks, rendered screenshots, metadata, links, public-claim review, and a rollback story before private-route cleanup follows.",
+      "summary": "Review the source checks, rendered pages and evidence required before a release.",
       "discoverability": "unlisted",
       "robots": "noindex, follow",
       "signalTerms": ["ComplyEaze", "release", "evidence"],
@@ -770,12 +775,12 @@
     {
       "slug": "sanchika",
       "urlPath": "/sanchika/",
-      "title": "Sanchika Adoption Evidence | ComplyEaze",
+      "title": "Sanchika | ComplyEaze",
       "description": "Artifact-backed Sanchika v0.1.1 adoption evidence for the three ComplyEaze public Astro applications.",
       "eyebrow": "Open-source adoption evidence",
-      "heading": "Sanchika adoption is tied to reviewed release artifacts",
+      "heading": "The pieces behind these pages.",
       "kind": "adoption",
-      "summary": "ComplyEaze, Axal, and Pack consume the same reviewed Sanchika v0.1.1 GitHub artifact set for a bounded public-shell baseline.",
+      "summary": "See which Sanchika components ComplyEaze, Axal and Pack use and how their releases are checked.",
       "discoverability": "unlisted",
       "robots": "noindex, follow",
       "signalTerms": ["Sanchika", "v0.1.1", "artifact adoption"],

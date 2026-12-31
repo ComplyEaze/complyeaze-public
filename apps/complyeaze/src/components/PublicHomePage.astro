@@ -2,149 +2,74 @@
 import { patternClassName } from "@sanchika/patterns";
 import type { PublicHomeRoute, PublicProduct } from "@complyeaze-public/content";
 import "../styles/home.css";
-
-interface Props {
-  products: PublicProduct[];
-  route: PublicHomeRoute;
-}
-
+interface Props { products: PublicProduct[]; route: PublicHomeRoute; }
 const { products, route } = Astro.props;
-
-// Synthetic GSTIN: state code shown, every other character masked the way Tools review copies do.
-const gstinCells = ["2", "7", ...Array.from({ length: 13 }, () => "")];
-
-// Synthetic triage rows for the sample worksheet. Names and amounts are invented.
-const sampleRows = [
-  { vendor: "Sharma Traders", invoice: "ST/2291", books: "₹1,18,000", portal: "₹1,18,000", flag: "Matched", attention: false },
-  { vendor: "Kaveri Packaging", invoice: "KP-0457", books: "₹42,480", portal: "Not in 2B", flag: "Ask vendor to file", attention: true },
-  { vendor: "Patel Steel Works", invoice: "PSW/118", books: "₹2,36,000", portal: "₹2,26,560", flag: "Differs by ₹9,440", attention: true },
-  { vendor: "Nandi Logistics", invoice: "NL-0073", books: "₹17,700", portal: "₹17,700", flag: "Matched", attention: false },
-  { vendor: "Deccan Office Supplies", invoice: "2026/341", books: "₹8,850", portal: "₹8,850", flag: "Invoice date differs", attention: true },
+const examples = [
+  { key: "review", tab: "Check 2B", tool: "Tools", task: "Invoice 118", a: "In your books", one: "₹2,36,000", b: "In GSTR-2B", two: "₹2,26,560", verdict: "Difference", value: "₹9,440", caption: "Check the original invoice before asking the supplier. A difference alone doesn’t tell you which record is right.", href: "/products/tools/", link: "How Tools works" },
+  { key: "save", tab: "Save a PDF", tool: "Pack", task: "Filed return", a: "Return", one: "GSTR-3B", b: "Tax period", two: "Aug 2026", verdict: "Next step", value: "Check file", caption: "Select the taxpayer and period in your signed-in GST Portal tab. Check Chrome Downloads for the file before retrying.", href: "/products/pack/", link: "See how Pack works" },
+  { key: "books", tab: "Ask Tally", tool: "Bridge", task: "Rent ledger", a: "April", one: "₹36,000", b: "May", two: "₹39,000", verdict: "Change", value: "+₹3,000", caption: "Ask Claude Desktop what changed in TallyPrime. Your AI provider sees the information Claude reads.", href: "https://github.com/ComplyEaze/bridge/blob/78ee901db438dc1590a28d002793d309dae547d7/README.md", link: "Read the Bridge guide" },
 ];
-
-const repositories = [
-  { label: "lamemustafa/pack", href: "https://github.com/lamemustafa/pack" },
-  { label: "lamemustafa/complyeaze-tools", href: "https://github.com/lamemustafa/complyeaze-tools" },
-  { label: "ComplyEaze/complyeaze-public", href: "https://github.com/ComplyEaze/complyeaze-public" },
+const workflows = [
+  ["Pack", "Save a filed return.", "GST Portal", "Your browser’s download location"],
+  ["Tools", "Check purchase rows.", "Pasted entries", "A draft in this tab"],
+  ["ComplyEaze Bridge", "Ask about your books.", "TallyPrime", "Claude and your AI provider"],
+  ["Axal", "Organise client work.", "Your team", "Private workspace"],
 ];
-
-// The last word of the name, so "ComplyEaze Bridge" keeps the class its styles are written for.
-const productSlug = (product: PublicProduct) => product.name.toLowerCase().split(" ").at(-1);
 ---
-
 <article class="ce-home" data-p4-register="true">
   <header class:list={["ce-hero", patternClassName("PublicHero", { variant: "editorial", state: "with-proof-artifact" })]} aria-labelledby="page-title">
-    <div class="ce-hero__copy">
+    <div class="lead">
+      <p class="micro"><span class="mark-bars" aria-hidden="true"></span>{route.eyebrow}</p>
       <h1 id="page-title">{route.heading}</h1>
-      <p class="ce-hero__lede">{route.summary}</p>
-      <div class="ce-actions">
-        <a class="ce-button" href={route.primaryAction.href}>{route.primaryAction.label}</a>
-        <a class="ce-button ce-button--plain" href={route.secondaryAction.href}>{route.secondaryAction.label}</a>
+      <p class="intro">{route.summary}</p>
+      <div class="moves">
+        <a class="ce-button" href={route.primaryAction.href}>{route.primaryAction.label}<span aria-hidden="true">↗</span></a>
+        <a href="#jobs">Find your tool <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-
-    <figure class="ce-slip" aria-labelledby="slip-caption">
-      <div class="ce-slip__sheet">
-        <p class="ce-slip__title">GSTR-3B download</p>
-        <dl class="ce-slip__fields">
-          <div><dt>Return</dt><dd>GSTR-3B, filed copy (PDF)</dd></div>
-          <div><dt>Tax period</dt><dd>August 2026</dd></div>
-          <div>
-            <dt>GSTIN</dt>
-            <dd class="ce-cells" aria-label="GSTIN masked except the state code 27">
-              {gstinCells.map((cell) => <span aria-hidden="true">{cell}</span>)}
-            </dd>
-          </div>
-          <div><dt>Saved to</dt><dd>This computer, Downloads</dd></div>
-          <div class="ce-slip__answer"><dt>GST document uploaded</dt><dd>None</dd></div>
-          <div class="ce-slip__answer"><dt>Password captured</dt><dd>No</dd></div>
-        </dl>
-        <p class="ce-slip__sign">Checked by<span aria-hidden="true"></span></p>
+    <fieldset class="console">
+      <legend class="visually-hidden">Choose a sample task</legend>
+      <div class="demo-top"><span>Sample data</span><span>Pick an example ↓</span></div>
+      <div class="switch">
+        {examples.map((e,i) => <label><input type="radio" name="sample" value={e.key} aria-controls={`example-${e.key}`} checked={i===0} /><span>{e.tab}</span></label>)}
       </div>
-      <span class="ce-stamp ce-slip__stamp" aria-hidden="true">Saved locally<small>on your computer</small></span>
-      <figcaption id="slip-caption">Sample data. Pack saves the filed PDF to your computer and uploads no GST document.</figcaption>
-    </figure>
-  </header>
-
-  <section class="ce-declare" aria-labelledby="declare-title">
-    <h2 id="declare-title">The fine print, in large print.</h2>
-    <dl class="ce-declare__list">
-      {route.sections.map((section) => (
-        <div class="ce-declare__row">
-          <dt>{section.title}</dt>
-          <dd>
-            <strong>{section.meta}</strong>
-            <p>{section.body}</p>
-          </dd>
+      <div aria-live="polite" aria-atomic="true">
+      {examples.map((e) => (
+        <div id={`example-${e.key}`} class={'example '+e.key}>
+          <div class="reel" aria-hidden="true"></div>
+          <div class="readout" id={`result-${e.key}`}>
+            <div class="readout-title"><strong>{e.tool}</strong><span>{e.task}</span></div>
+            <dl>
+              <div><dt>{e.a}</dt><dd>{e.one}</dd></div>
+              <div><dt>{e.b}</dt><dd>{e.two}</dd></div>
+              <div class="total"><dt>{e.verdict}</dt><dd>{e.value}</dd></div>
+            </dl>
+          </div>
+          <p>{e.caption}</p>
+          <a href={e.href}>{e.link} <span aria-hidden="true">↗</span></a>
         </div>
       ))}
-    </dl>
-  </section>
-
-  <section class:list={["ce-family", patternClassName("ProductRouteMap", { variant: "family", state: "default" })]} aria-labelledby="family-title">
-    <h2 id="family-title">What ComplyEaze makes</h2>
-    <div class="ce-family__grid">
-      {products.map((product) => (
-        <article class={`ce-product ce-product--${productSlug(product)}`}>
-          <h3>{product.href ? <a href={product.href}>{product.name}</a> : product.name}</h3>
-          <p class="ce-product__role">{product.role}</p>
-          <p class="ce-product__job">{product.job}</p>
-          <dl class="ce-product__facts">
-            <div><dt>Where it runs</dt><dd>{product.boundary}</dd></div>
-            <div><dt>Check it</dt><dd><a href={product.evidence.href}>{product.proof}</a></dd></div>
-            <div class="ce-visually-hidden"><dt>Status</dt><dd>{product.status}</dd></div>
-          </dl>
-          <span class="ce-stamp ce-product__stamp" aria-hidden="true">{product.status}</span>
+      </div>
+    </fieldset>
+  </header>
+  <section id="jobs" class:list={["jobs",patternClassName("ProductRouteMap", {variant:"family",state:"default"})]} aria-labelledby="jobs-title">
+    <div class="section-top"><h2 id="jobs-title">What’s on your desk?</h2><a href={route.secondaryAction.href}>{route.secondaryAction.label} →</a></div>
+    {workflows.map(([name,task,from,to],i) => {
+      const p = products.find(item => item.name === name);
+      if (!p) throw new Error("Missing product for home task " + name);
+      return (
+        <article class="job">
+          <div class="identity"><span class="number">0{i+1}</span><div><p class="micro">{p.name}</p><h3>{p.href ? <a href={p.href}>{task}</a> : task}</h3><p class="status">{p.status}</p></div></div>
+          <div class="substance"><p>{p.job}</p>
+            <div class="flow"><span>{from}</span><span aria-hidden="true">→</span><span>{to}</span></div>
+            <details><summary>Data handling and source</summary><p>{p.boundary}</p><p>{p.proof}</p><a href={p.evidence.href}>{p.evidence.label} ↗</a></details>
+          </div>
         </article>
-      ))}
-    </div>
+      )
+    })}
   </section>
-
-  <section class="ce-worksheet" aria-labelledby="worksheet-title">
-    <div class="ce-worksheet__intro">
-      <h2 id="worksheet-title">A draft you can check line by line.</h2>
-      <p>Tools sort pasted rows into what matches and what needs a look, inside your browser tab. The reviewer makes the call.</p>
-    </div>
-    <figure class="ce-sheet">
-      <figcaption>GSTR-2B purchase triage <span>Sample data</span></figcaption>
-      <div class="ce-sheet__scroll" role="region" aria-label="Sample GSTR-2B purchase triage" tabindex="0">
-        <table>
-          <thead>
-            <tr><th scope="col">Vendor</th><th scope="col">Invoice</th><th scope="col">In your books</th><th scope="col">In GSTR-2B</th><th scope="col">Flag</th></tr>
-          </thead>
-          <tbody>
-            {sampleRows.map((row) => (
-              <tr class:list={{ "needs-look": row.attention }}>
-                <th scope="row">{row.vendor}</th>
-                <td data-label="Invoice">{row.invoice}</td>
-                <td data-label="In your books">{row.books}</td>
-                <td data-label="In GSTR-2B">{row.portal}</td>
-                <td data-label="Flag"><span class="ce-flag">{row.flag}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <span class="ce-stamp ce-sheet__stamp" aria-hidden="true">Reviewed<small>by the CA</small></span>
-    </figure>
-  </section>
-
-  <section class="ce-counterfoil" aria-labelledby="close-title">
-    <div class="ce-counterfoil__body">
-      <h2 id="close-title">Start with Pack.</h2>
-      <p>Pack needs no account. Try it on one client this week.</p>
-      <div class="ce-actions">
-        <a class="ce-button" href={route.primaryAction.href}>{route.primaryAction.label}</a>
-        <a class="ce-button ce-button--plain" href={route.secondaryAction.href}>{route.secondaryAction.label}</a>
-      </div>
-    </div>
-    <div class="ce-counterfoil__stub">
-      <h3>Read the code</h3>
-      <ul>
-        {repositories.map((repository) => (
-          <li><a href={repository.href}>{repository.label}</a></li>
-        ))}
-      </ul>
-    </div>
+  <section class:list={["privacy",patternClassName("ProofStrip",{variant:"inline",state:"verified"})]} aria-labelledby="data-title">
+    <div><p class="micro">Before you start</p><h2 id="data-title">Who sees the data?</h2><a href="/privacy/">Read the privacy policy →</a></div>
+    <div>{route.sections.map(s => <details open={s.title === "Your AI provider"}><summary>{s.title} {s.meta}</summary><p>{s.body}</p></details>)}</div>
   </section>
 </article>
