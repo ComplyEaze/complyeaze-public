@@ -32,9 +32,14 @@
 .total dd { background:var(--sun); font:700 clamp(1.35rem,2.3vw,2rem)/1.2 var(--ce-font-display); padding:.08em .24em; }
 .ce-home .example>p { margin-top:1.8rem; max-width:49ch; color:#e6f4ec; line-height:1.42; }
 .example a { color:var(--sea); }
-.example { display:none; }
-.console:has([value=review]:checked) .review,.console:has([value=save]:checked) .save,.console:has([value=books]:checked) .books { display:block; }
-@supports not selector(:has(*)) { .switch { display:none; } .example { display:block; margin-top:2rem; } }
+.console .switch, .demo-top span:last-child { display:none; }
+.example { margin-top:2rem; }
+@supports selector(:has(*)) {
+  .console .switch { display:flex; }
+  .demo-top span:last-child { display:inline; }
+  .example { display:none; margin-top:0; }
+  .console:has([value=review]:checked) .review,.console:has([value=save]:checked) .save,.console:has([value=books]:checked) .books { display:block; }
+}
 @keyframes issue { from { opacity:.65; transform:translateY(-5px); } }
 .ce-home h2 { font-size:clamp(2.65rem,5vw,4.65rem); }
 .section-top { padding:2.5rem 0; align-items:baseline; flex-wrap:wrap; border-top:2px solid; }

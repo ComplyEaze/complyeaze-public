@@ -1,15 +1,13 @@
 # Evidence for indexed privacy and product-boundary claims
 
 Initial check on 2026-09-30. Bridge and Pack rows were re-checked on
-2026-12-29. Each row is a
-claim now made on an indexed complyeaze.com page, with the wording it was
-narrowed to and the source that supports it. If a source stops saying this, the
+2026-12-29. The table records the substance of product claims in the indexed page sources and the supporting evidence. It does not assert that this version is deployed. If a source stops saying this, the
 page wording must change.
 
 | Page copy (packages/public-content/src/complyeaze.routes.json) | Source | What the source says |
 | --- | --- | --- |
 | Home: "Your GST password" / "is not captured by Pack."; "Its public source lists no capture of credentials, OTPs, CAPTCHAs, cookies or session tokens" | github.com/ComplyEaze/pack `README.md`, "V0 is intentionally narrow" (commit ce386610162cbb202774cb710ef0dd562c4d8e94) | "no GST Portal credential, OTP, CAPTCHA, cookie, or session-token capture" |
-| Home: "Pack ... uploads no GST documents"; Products/Pack: "no GST document upload" | same | "no GST document upload in the local-download workflow" |
+| Home: Pack requests browser downloads and uploads no GST documents; Products/Pack: "no GST document upload" | same | "no GST document upload in the local-download workflow" |
 | Products/Pack: "no extension analytics or telemetry"; "No ComplyEaze account" | same | "no extension analytics or telemetry"; "no ComplyEaze, Axal, or Pack login" |
 | Home: "Tools work on pasted rows inside the browser tab and need no file upload"; Products/Tools: "No account or file upload is required, and pasted rows are not intentionally sent to ComplyEaze" | github.com/lamemustafa/complyeaze-tools `README.md` and `docs/privacy-local-first.md` (commit 726ec6e7ddf9fda1c38f221be6c950fafc330876) | "Files are processed in your browser. No account or file upload is required."; "Tool files are not intentionally sent to ComplyEaze by these tools." |
 | Products and home, Bridge signing and posting defaults | [Released Bridge 0.9.0 README](https://github.com/ComplyEaze/bridge/tree/mcp-v0.9.0#trust-at-a-glance), commit `78ee901db438dc1590a28d002793d309dae547d7`, lines 22 and 78 | Package unsigned. Posting starts disabled on a new install. Updates can preserve the setting. |
@@ -30,22 +28,11 @@ page wording must change.
   its static host receives normal web request metadata and that Cloudflare
   security checks may process browser signals, so those phrasings could not be
   proven and were narrowed to what each source states.
-- The ComplyEaze Bridge card does not say it "connects only to Tally on the same
-  computer" without saying, in the same field, that the assistant's reads reach
-  its AI provider. "Local connection only" is the README's own heading for the
-  Tally connection, and the AI-provider sentence follows it.
-- On 2026-10-07 the ComplyEaze Bridge card dropped "preview" (twice), the bare
-  product short name, and "prepare vouchers that you approve before anything
-  posts". The released README no longer calls the package a preview, and a
-  prepared voucher file posts nothing by itself; the card now uses the README's
-  own sentences.
-- On 2026-10-14 the ComplyEaze Bridge card dropped "Posting has three known
-  limits" and "You can mask party names or drop narration; amounts are always
-  sent". The README at `mcp-v0.5.1` lists four posting limits, so the card no
-  longer gives a count. It now says the setting shortens names, that neither
-  choice hides amounts, GSTIN or PAN, and that a shortened name can still be
-  identified. The README at that tag still names `mcp-v0.5.0` as the current
-  release (line 30); GitHub lists `mcp-v0.5.1` as the latest release.
+### Historical Bridge wording
+
+In October 2026 the Bridge card qualified what a local Tally connection meant, removed a misleading description of voucher preparation as posting, and stopped counting posting limits. Those edits were based on the releases available in October. The copy and sources in the table above supersede that wording.
+
+The December revision uses the Bridge 0.9.0 README. It distinguishes local access from the data the AI provider can see, explains the limits of redaction and describes the approval step before posting. A prepared voucher file alone does not post anything.
 
 ## Other notes
 
